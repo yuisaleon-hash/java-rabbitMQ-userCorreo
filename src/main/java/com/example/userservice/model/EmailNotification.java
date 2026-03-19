@@ -32,6 +32,45 @@ public class EmailNotification implements Serializable {
         return new EmailNotification(user.getEmail(), subject, body);
     }
 
+    // Create notification for new product creation
+    public static EmailNotification forNewProduct(Product product) {
+        String subject = "Nuevo producto registrado";
+        String body = String.format(
+                "Hola,\n\n" +
+                        "El producto '%s' ha sido creado exitosamente con ID: %d.\n\n" +
+                        "Saludos,\n" +
+                        "Codigo",
+                product.getNombre(), product.getId());
+
+        return new EmailNotification(product.getEmailProveedor(), subject, body); // ← CAMBIADO
+    }
+
+    // Create notification for updated product
+    public static EmailNotification forUpdatedProduct(Product product) {
+        String subject = "Producto actualizado";
+        String body = String.format(
+                "Hola,\n\n" +
+                        "El producto '%s' (ID: %d) ha sido actualizado exitosamente.\n\n" +
+                        "Saludos,\n" +
+                        "Codigo",
+                product.getNombre(), product.getId());
+
+        return new EmailNotification(product.getEmailProveedor(), subject, body); // ← CAMBIADO
+    }
+
+    // Create notification for deleted product
+    public static EmailNotification forDeletedProduct(Long id) {
+        String subject = "Producto eliminado";
+        String body = String.format(
+                "Hola,\n\n" +
+                        "El producto con ID: %d ha sido eliminado del sistema.\n\n" +
+                        "Saludos,\n" +
+                        "Codigo",
+                id);
+
+        return new EmailNotification("admin@empresa.com", subject, body);
+    }
+
     // Getters and Setters
     public String getTo() {
         return to;

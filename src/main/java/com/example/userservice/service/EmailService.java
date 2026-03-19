@@ -22,6 +22,7 @@ public class EmailService {
         try {
             SimpleMailMessage message = new SimpleMailMessage();
             message.setTo(notification.getTo());
+            message.setFrom("noreply@tuapp.com"); // ← AGREGADO
             message.setSubject(notification.getSubject());
             message.setText(notification.getBody());
 
